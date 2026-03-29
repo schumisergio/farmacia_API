@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmacia</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #2c7be5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>💊 Sistema de Farmacia by schumi </h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Droga</th>
+        <th>Precio</th>
+        <th>Stock</th>
+    </tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+</table>
+
+<script>
+    fetch("/medicamentos")
+        .then(response => response.json())
+        .then(data => {
+            const tabla = document.getElementById("tabla");
+
+            data.forEach(m => {
+                const fila = `
+                    <tr>
+                        <td>${m.id}</td>
+                        <td>${m.nombreMedicamento}</td>
+                        <td>${m.droga}</td>
+                        <td>$${m.precio}</td>
+                        <td>${m.stock}</td>
+                    </tr>
+                `;
+                tabla.innerHTML += fila;
+            });
+        });
+</script>
+
+</body>
+</html>
